@@ -27,6 +27,6 @@ jobs:
         with:
           butler_key: ${{secrets.ITCHIO_TOKEN}}
           itch_user: EpicDevGames
-          itch_game: # CHANGE TO NAME ON ITCH
+          itch_game: godot-template
           version: ${{ github.ref_name }}
           files: "${{ steps.export.outputs.archive_directory }}/test-web.zip" # IDK IF THIS NEEDS TO BE SET PER GAME
