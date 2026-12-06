@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://8rwimwpoe0fu"]
 
 [ext_resource type="Script" uid="uid://ct6g26sw1ppof" path="res://main_menu/main_menu.gd" id="1_oa53l"]
+[ext_resource type="Script" uid="uid://b0q3oend62jt4" path="res://game_control/transition_component.gd" id="2_d3a7t"]
+[ext_resource type="PackedScene" uid="uid://yogr3ra67s8d" path="res://root/root_scene.tscn" id="3_3shxk"]
 
 [node name="MainMenu" type="Control" unique_id=1568190639]
 layout_mode = 3
@@ -44,3 +46,13 @@ vertical_alignment = 1
 [node name="CheckButton" type="CheckButton" parent="VBoxContainer" unique_id=1289609189]
 layout_mode = 2
 text = "SOME BTN2"
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1450474037]
+layout_mode = 2
+text = "Btn"
+
+[node name="TransitionComponent" type="Node" parent="VBoxContainer/Button" unique_id=1318277017 node_paths=PackedStringArray("btn_trigger")]
+script = ExtResource("2_d3a7t")
+btn_trigger = NodePath("..")
+scene_to_transition_to = ExtResource("3_3shxk")
+metadata/_custom_type_script = "uid://b0q3oend62jt4"
