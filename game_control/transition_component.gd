@@ -7,4 +7,24 @@ func _ready() -> void:
 	btn_trigger.pressed.connect(_on_triggered)
 
 func _on_triggered():
-	GlobalTransition.change_scene(scene_to_transition_to)
+	#GlobalTransition.change_scene(scene_to_transition_to)
+	
+	print("INPUT RECEIVED")
+
+	var scene = load("res://root/root_scene.tscn") as PackedScene
+
+	print("SCENE LOADED: ", scene != null)
+
+	if scene:
+		get_tree().change_scene_to_packed(scene)
+
+#func _input(event: InputEvent) -> void:
+	#if event.is_action_pressed("ui_accept"):
+		#print("INPUT RECEIVED")
+#
+		#var scene = load("res://root/root_scene.tscn") as PackedScene
+#
+		#print("SCENE LOADED: ", scene != null)
+#
+		#if scene:
+			#get_tree().change_scene_to_packed(scene)
