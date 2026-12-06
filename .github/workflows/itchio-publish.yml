@@ -27,6 +27,8 @@ jobs:
         with:
           butler_key: ${{secrets.ITCHIO_TOKEN}}
           itch_user: EpicDevGames
-          itch_game: godot-template
+          itch_game: MyGame # Change this per game
           version: ${{ github.ref_name }}
-          files: "${{ steps.export.outputs.archive_directory }}/game_export_web.zip" # IDK IF THIS NEEDS TO BE SET PER GAME
+          files: "${{ steps.export.outputs.archive_directory }}/game_export_web.zip" #name="game_export_web" in export_preset.cfg is the same it will work
+
+
