@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cbyne8d0ch5ya" path="res://splash_screen/splash_screen_manager.gd" id="1_3fp2s"]
 [ext_resource type="Texture2D" uid="uid://c6khwv5p8rkhu" path="res://splash_screen/green_logo.png" id="1_ps62a"]
-[ext_resource type="PackedScene" uid="uid://8rwimwpoe0fu" path="res://control.tscn" id="2_doibv"]
+[ext_resource type="PackedScene" uid="uid://8rwimwpoe0fu" path="res://main_menu/main_menu.tscn" id="2_doibv"]
 [ext_resource type="Texture2D" uid="uid://ccq7c16m1jg1b" path="res://icon.svg" id="3_doibv"]
 [ext_resource type="VideoStream" uid="uid://c5m2b0twd57mv" path="res://splash_screen/Flipnote_Templete.ogv" id="5_fbepv"]
 
@@ -21,6 +21,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_3fp2s")
 scene_to_load_after_splash = ExtResource("2_doibv")
 splash_screen_container = NodePath("CenterContainer")
@@ -44,6 +45,7 @@ grow_vertical = 2
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CenterContainer" unique_id=1501538735]
 layout_mode = 2
+mouse_filter = 2
 stream = ExtResource("5_fbepv")
 autoplay = true
 
