@@ -37,15 +37,18 @@ func fade() -> void:
 
 
 func scene_load_transfer():
+		#get_tree().change_scene_to_packed(scene_to_load_after_splash) ### BASIC WAY
+	
+	
 		# get_tree().change_scene_to_packed(scene_to_load_after_splash) #Old way, just jumps into the next scene
 		# Might change it so that the scene on_load/on_ready or like when in view does the transition instead of being managed here
-		var tween = create_tween()
-		tween.tween_property(current_splash_screen, "modulate:a", 0.0, fade_out_time)
-		tween.tween_interval (out_time)
-		await tween.finished
+		#var tween = create_tween()
+		#tween.tween_property(current_splash_screen, "modulate:a", 0.0, fade_out_time)
+		#tween.tween_interval (out_time)
+		#await tween.finished
 		
-		get_tree().change_scene_to_packed(scene_to_load_after_splash)
 		
+		GlobalTransition.change_scene(scene_to_load_after_splash)
 		#var new_scene = scene_to_load_after_splash.instantiate()
 
 		#new_scene.modulate.a = 0.0
