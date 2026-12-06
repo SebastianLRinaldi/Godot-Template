@@ -36,10 +36,13 @@ tracks/0/keys = {
 "values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_ats5w"]
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_sxcwk"]
 _data = {
 &"Fade In": SubResource("Animation_m77do"),
-&"Fade Out": SubResource("Animation_m58gj")
+&"Fade Out": SubResource("Animation_m58gj"),
+&"RESET": SubResource("Animation_ats5w")
 }
 
 [node name="GlobalTransition" type="Control" unique_id=1754620453]
@@ -62,7 +65,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0, 0, 0, 0)
+color = Color(0, 0, 0, 0.7630017)
 
 [node name="TransitionPlayer" type="AnimationPlayer" parent="." unique_id=1508046753]
 unique_name_in_owner = true
