@@ -31,6 +31,8 @@ window/stretch/aspect="expand"
 
 [physics]
 
+2d/run_on_separate_thread=true
+3d/run_on_separate_thread=true
 3d/physics_engine="Jolt Physics"
 
 [rendering]
@@ -38,3 +40,4 @@ window/stretch/aspect="expand"
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method.mobile="forward_plus"
+driver/threads/thread_model=2
