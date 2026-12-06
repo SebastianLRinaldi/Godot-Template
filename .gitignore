@@ -12,6 +12,7 @@ export_credentials.cfg
 *.tmp
 *.import*
 *.gd.uid
+*.ogv.uid
 *.editorconfig
 
 
