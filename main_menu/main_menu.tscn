@@ -49,6 +49,7 @@ text = "SOME BTN2"
 
 [node name="Button" type="Button" parent="VBoxContainer" unique_id=1450474037]
 layout_mode = 2
+text = "Btn"
 
 [node name="TransitionComponent" type="Node" parent="VBoxContainer/Button" unique_id=1318277017 node_paths=PackedStringArray("btn_trigger")]
 script = ExtResource("2_d3a7t")
