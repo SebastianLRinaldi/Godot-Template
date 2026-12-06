@@ -29,4 +29,4 @@ jobs:
           itch_user: EpicDevGames
           itch_game: godot-template
           version: ${{ github.ref_name }}
-          files: "${{ steps.export.outputs.archive_directory }}/test-web.zip" # IDK IF THIS NEEDS TO BE SET PER GAME
+          files: "${{ steps.export.outputs.archive_directory }}/game_export_web.zip" # IDK IF THIS NEEDS TO BE SET PER GAME
