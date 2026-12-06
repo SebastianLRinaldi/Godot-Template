@@ -27,7 +27,7 @@ jobs:
         with:
           butler_key: ${{secrets.ITCHIO_TOKEN}}
           itch_user: EpicDevGames
-          itch_game: MyGame # Change this per game
+          itch_game: my-game# Change this per game (based on project url not the title in itch.io) (ONLY lower case, no spaces "-" chars instead)
           version: ${{ github.ref_name }}
           files: "${{ steps.export.outputs.archive_directory }}/game_export_web.zip" #name="game_export_web" in export_preset.cfg is the same it will work
 
