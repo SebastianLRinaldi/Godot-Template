@@ -9,8 +9,8 @@ func _ready() -> void:
 	#self.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	#color_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE # This is the one that needs the fiter changed
 
-func change_scene(scene_to_load_after_transition: PackedScene):
-	change_scene_3d(scene_to_load_after_transition)
+#func change_scene(scene_to_load_after_transition: PackedScene):
+	#change_scene_global(scene_to_load_after_transition)
 	
 	
 	
@@ -27,17 +27,22 @@ func change_scene(scene_to_load_after_transition: PackedScene):
 	#transition_player.play("Fade In")
 	#await transition_player.animation_finished
 	
-func change_scene_3d(scene_to_load_after_transition: PackedScene):
-	print("Transition requested")
+func change_scene_global(scene_to_load_after_transition: PackedScene):
+	print("GlobalTransition called")
+
 	print("Scene: ", scene_to_load_after_transition)
 
-	if scene_to_load_after_transition == null:
-		print("ERROR: Scene is null")
+	print("Valid: ", is_instance_valid(scene_to_load_after_transition))
+
+	if not is_instance_valid(scene_to_load_after_transition):
+		push_error("GlobalTransition received an invalid PackedScene")
 		return
 
-	print("Scene resource path: ", scene_to_load_after_transition.resource_path)
-	
-	get_tree().change_scene_to_packed(scene_to_load_after_transition)
+	var error = get_tree().change_scene_to_packed(
+		scene_to_load_after_transition
+	)
+
+	print("Scene change error: ", error)
 
 
 #func change_scene_to(scene_path: String) -> void:
