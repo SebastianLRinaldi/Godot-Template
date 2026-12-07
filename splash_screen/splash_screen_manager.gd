@@ -37,9 +37,32 @@ func fade() -> void:
 
 
 func scene_load_transfer():
-		GlobalTransition.change_scene_global(scene_to_load_after_splash)
+	print("1. scene_load_transfer reached")
+
+	var global_transition = get_node_or_null("/root/GlobalTransition")
+
+	print("2. GlobalTransition node: ", global_transition)
+
+	if global_transition == null:
+		push_error("GlobalTransition Autoload not found")
+		return
+
+	print("3. Has method: ", global_transition.has_method("change_scene_global"))
+
+	global_transition.change_scene_global(scene_to_load_after_splash)
 	
-		#get_tree().change_scene_to_packed(scene_to_load_after_splash) ### BASIC WAY
+	
+	
+	
+	
+	
+	#print("Splash: calling GlobalTransition")
+#
+	#print(get_node_or_null("/root/GlobalTransition"))
+	#
+	#GlobalTransition.change_scene_global(scene_to_load_after_splash)
+	
+	#get_tree().change_scene_to_packed(scene_to_load_after_splash) ### BASIC WAY
 	
 	
 
