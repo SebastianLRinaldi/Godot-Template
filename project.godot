@@ -19,8 +19,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-GlobalAudioManager="*uid://c0yqqhvg18s5j"
 GlobalTransition="*uid://cpv1sqbxj6523"
+GlobalAudioManager="*uid://c0yqqhvg18s5j"
 
 [display]
 
