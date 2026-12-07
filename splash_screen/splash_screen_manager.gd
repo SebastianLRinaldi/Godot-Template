@@ -37,7 +37,7 @@ func fade() -> void:
 
 
 func scene_load_transfer():
-		#get_tree().change_scene_to_packed(scene_to_load_after_splash) ### BASIC WAY
+		get_tree().change_scene_to_packed(scene_to_load_after_splash) ### BASIC WAY
 	
 	
 		# get_tree().change_scene_to_packed(scene_to_load_after_splash) #Old way, just jumps into the next scene
@@ -48,7 +48,7 @@ func scene_load_transfer():
 		#await tween.finished
 		
 		
-		GlobalTransition.change_scene(scene_to_load_after_splash)
+		#GlobalTransition.change_scene(scene_to_load_after_splash)
 		#var new_scene = scene_to_load_after_splash.instantiate()
 
 		#new_scene.modulate.a = 0.0
