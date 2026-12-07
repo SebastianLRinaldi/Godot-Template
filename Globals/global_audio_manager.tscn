@@ -4,3 +4,7 @@
 
 [node name="GlobalAudioManager" type="Node2D" unique_id=324993885]
 script = ExtResource("1_846au")
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=84696691]
+
+[node name="SFXPlayer" type="AudioStreamPlayer2D" parent="." unique_id=981888724]
