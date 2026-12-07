@@ -37,9 +37,9 @@ func fade() -> void:
 
 
 func scene_load_transfer():
-		#GlobalTransition.change_scene_global(scene_to_load_after_splash)
+		GlobalTransition.change_scene_global(scene_to_load_after_splash)
 	
-		get_tree().change_scene_to_packed(scene_to_load_after_splash) ### BASIC WAY
+		#get_tree().change_scene_to_packed(scene_to_load_after_splash) ### BASIC WAY
 	
 	
 
