@@ -42,6 +42,7 @@ func fade() -> void:
 
 
 func scene_load_transfer():
+	print("emit")
 	change_scene.emit()
 	
 	#debug_scene_load()
@@ -65,7 +66,7 @@ func scene_load_transfer():
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	print("pressed")
+	print("pressed: ", event)
 	#if event.is_pressed():
 		#get_tree().change_scene_to_packed(scene_to_load_after_splash)
 		
