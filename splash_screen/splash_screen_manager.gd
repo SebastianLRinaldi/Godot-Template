@@ -65,6 +65,7 @@ func scene_load_transfer():
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	print("pressed")
 	#if event.is_pressed():
 		#get_tree().change_scene_to_packed(scene_to_load_after_splash)
 		
