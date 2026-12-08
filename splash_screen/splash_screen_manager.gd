@@ -55,19 +55,19 @@ func fade() -> void:
 func debug_scene_load():
 	print("1. scene_load_transfer reached")
 
-	var global_transition = get_node_or_null("/root/GlobalTransition")
-	var autoload_script = GlobalTransition.get_script()
+	var global_transition = get_node_or_null("/root/GlobalScenesTransition")
+	var autoload_script = GlobalScenesTransition.get_script()
 	var node_script = global_transition.get_script()
 	
 	if global_transition == null:
-		push_error("GlobalTransition Autoload not found")
+		push_error("GlobalScenesTransition Autoload not found")
 		return
 
 	print("Node: ", global_transition)
 	print("Node valid: ", is_instance_valid(global_transition))
 
 	print("Same instance: ",
-		global_transition == GlobalTransition)
+		global_transition == GlobalScenesTransition)
 
 	print("Node script: ", node_script)
 	print("Autoload script: ", autoload_script)
