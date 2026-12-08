@@ -3,11 +3,11 @@ extends Control
 
 @export var trigger_node: Node
 @export var scene_to_change_to: PackedScene
-@onready var transition_player: AnimationPlayer = %TransitionPlayer
-@onready var transition_view: ColorRect = %TransitionView
-@onready var debug_label: Label = %DebugLabel
-
-var tween: Tween 
+#@onready var transition_player: AnimationPlayer = %TransitionPlayer
+#@onready var transition_view: ColorRect = %TransitionView
+#@onready var debug_label: Label = %DebugLabel
+#
+#var tween: Tween 
 """
 Scene (w/ children) Component needs to be dragged from the FileSystem
 	- if its a scene without children will just be the root and script 
@@ -19,7 +19,7 @@ Script Only Components can be added with ctrl+A
 
 func _ready():
 	#debug_label.text = "READY"
-	tween = create_tween()
+	#tween = create_tween()
 	_check_and_connect_parent()
 	##transition_view.visible = true
 	#print("PRE_Start")
