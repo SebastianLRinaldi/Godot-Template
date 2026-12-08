@@ -17,11 +17,6 @@ boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
 config/icon="res://icon.svg"
 
-[autoload]
-
-GlobalAudioManager="*uid://c0yqqhvg18s5j"
-GlobalScenesTransition="*uid://cpv1sqbxj6523"
-
 [display]
 
 window/size/viewport_width=640

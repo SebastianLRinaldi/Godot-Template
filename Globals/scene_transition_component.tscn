@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cpv1sqbxj6523"]
 
-[ext_resource type="Script" uid="uid://kralypew06r4" path="res://globals/global_scenes_transition.gd" id="1_3280s"]
+[ext_resource type="Script" uid="uid://kralypew06r4" path="res://globals/scene_transition_component.gd" id="1_oc5q2"]
 
 [sub_resource type="Animation" id="Animation_m77do"]
 resource_name = "Fade In"
@@ -9,7 +9,7 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ColorRect:color")
+tracks/0/path = NodePath("TransitionView:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -26,7 +26,7 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ColorRect:color")
+tracks/0/path = NodePath("TransitionView:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -45,7 +45,7 @@ _data = {
 &"RESET": SubResource("Animation_ats5w")
 }
 
-[node name="GlobalScenesTransition" type="Control" unique_id=1754620453]
+[node name="SceneTransitionComponent" type="Control" unique_id=1754620453]
 z_index = 999
 layout_mode = 3
 anchors_preset = 15
@@ -54,11 +54,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("1_3280s")
+script = ExtResource("1_oc5q2")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1449365689]
+[node name="TransitionView" type="ColorRect" parent="." unique_id=1449365689]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -66,7 +65,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0, 0, 0, 0)
+color = Color(0, 0, 0, 1)
 
 [node name="TransitionPlayer" type="AnimationPlayer" parent="." unique_id=1508046753]
 unique_name_in_owner = true

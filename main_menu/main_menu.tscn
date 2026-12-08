@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://8rwimwpoe0fu"]
 
 [ext_resource type="Script" uid="uid://ct6g26sw1ppof" path="res://main_menu/main_menu.gd" id="1_oa53l"]
-[ext_resource type="Script" uid="uid://b0q3oend62jt4" path="res://game_control/transition_component.gd" id="2_d3a7t"]
+[ext_resource type="PackedScene" uid="uid://cpv1sqbxj6523" path="res://globals/scene_transition_component.tscn" id="2_3shxk"]
 [ext_resource type="PackedScene" uid="uid://yogr3ra67s8d" path="res://root/root_scene.tscn" id="3_3shxk"]
 
 [node name="MainMenu" type="Control" unique_id=1568190639]
@@ -14,6 +14,7 @@ grow_vertical = 2
 script = ExtResource("1_oa53l")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=524610691]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -51,8 +52,7 @@ text = "SOME BTN2"
 layout_mode = 2
 text = "Btn"
 
-[node name="TransitionComponent" type="Node" parent="VBoxContainer/Button" unique_id=1318277017 node_paths=PackedStringArray("btn_trigger")]
-script = ExtResource("2_d3a7t")
-btn_trigger = NodePath("..")
-scene_to_transition_to = ExtResource("3_3shxk")
-metadata/_custom_type_script = "uid://b0q3oend62jt4"
+[node name="SceneTransitionComponent" parent="." unique_id=1754620453 node_paths=PackedStringArray("trigger_node") instance=ExtResource("2_3shxk")]
+layout_mode = 1
+trigger_node = NodePath("../VBoxContainer/Button")
+scene_to_change_to = ExtResource("3_3shxk")

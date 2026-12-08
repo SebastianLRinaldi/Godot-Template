@@ -1,6 +1,7 @@
+class_name SplashScreenManager
 extends Control
 
-@export var scene_to_load_after_splash: PackedScene
+
 @export var in_time: float = 0.5
 @export var fade_in_time: float = 1.5
 @export var on_screen_hold: float = 1.5
@@ -12,25 +13,11 @@ extends Control
 var splash_screens: Array
 var current_splash_screen
 
+signal change_scene()
+
 func _ready() -> void:
-	_debug()
 	get_screens()
 	fade()
-
-func _debug():
-	var script_resource = load(
-        "res://globals/global_scenes_transition.gd"
-	)
-
-	print("SCRIPT RESOURCE: ", script_resource)
-
-	if script_resource != null:
-		print("SCRIPT PATH: ",
-			script_resource.resource_path)
-
-		print("SCRIPT METHODS: ",
-			script_resource.get_script_method_list())
-
 
 
 func get_screens() -> void:
@@ -52,36 +39,12 @@ func fade() -> void:
 	scene_load_transfer()
 	
 
-func debug_scene_load():
-	print("1. scene_load_transfer reached")
 
-	var global_transition = get_node_or_null("/root/GlobalScenesTransition")
-	var autoload_script = GlobalScenesTransition.get_script()
-	var node_script = global_transition.get_script()
-	
-	if global_transition == null:
-		push_error("GlobalScenesTransition Autoload not found")
-		return
-
-	print("Node: ", global_transition)
-	print("Node valid: ", is_instance_valid(global_transition))
-
-	print("Same instance: ",
-		global_transition == GlobalScenesTransition)
-
-	print("Node script: ", node_script)
-	print("Autoload script: ", autoload_script)
-
-	if node_script != null:
-		print("Node script path: ",
-			node_script.resource_path)
-		print("Node script methods: ",
-			node_script.get_script_method_list())
-	
-	print("3. Has method: ", global_transition.has_method("change_scene_global"))
 
 func scene_load_transfer():
-	debug_scene_load()
+	change_scene.emit()
+	
+	#debug_scene_load()
 
 	#global_transition.change_scene_global(scene_to_load_after_splash)
 	

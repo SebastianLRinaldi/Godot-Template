@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://8rwimwpoe0fu" path="res://main_menu/main_menu.tscn" id="2_doibv"]
 [ext_resource type="Texture2D" uid="uid://ccq7c16m1jg1b" path="res://icon.svg" id="3_doibv"]
 [ext_resource type="VideoStream" uid="uid://c5m2b0twd57mv" path="res://splash_screen/Flipnote_Templete.ogv" id="5_fbepv"]
+[ext_resource type="PackedScene" uid="uid://cpv1sqbxj6523" path="res://globals/scene_transition_component.tscn" id="6_yj7xt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n8gdj"]
 atlas = ExtResource("1_ps62a")
@@ -23,7 +24,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_3fp2s")
-scene_to_load_after_splash = ExtResource("2_doibv")
 splash_screen_container = NodePath("CenterContainer")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1298847723]
@@ -61,3 +61,8 @@ stretch_mode = 3
 [node name="TextureRect3" type="TextureRect" parent="CenterContainer" unique_id=207260299]
 layout_mode = 2
 texture = SubResource("AtlasTexture_gx3r7")
+
+[node name="SceneTransitionComponent" parent="." unique_id=1754620453 node_paths=PackedStringArray("trigger_node") instance=ExtResource("6_yj7xt")]
+layout_mode = 1
+trigger_node = NodePath("..")
+scene_to_change_to = ExtResource("2_doibv")
