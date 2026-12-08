@@ -35,22 +35,38 @@ func fade() -> void:
 	scene_load_transfer()
 	
 
-
-func scene_load_transfer():
+func debug_scene_load():
 	print("1. scene_load_transfer reached")
-	
-	var global_transition = get_node_or_null("/root/GlobalTransition")
-	print("PATH-GNON: ", global_transition.get_script().resource_path)
-	print("PATH-AL: ", GlobalTransition.get_script().resource_path)
-	print("2. GlobalTransition node: ", global_transition)
 
+	var global_transition = get_node_or_null("/root/GlobalTransition")
+	var autoload_script = GlobalTransition.get_script()
+	var node_script = global_transition.get_script()
+	
 	if global_transition == null:
 		push_error("GlobalTransition Autoload not found")
 		return
 
+	print("Node: ", global_transition)
+	print("Node valid: ", is_instance_valid(global_transition))
+
+	print("Same instance: ",
+		global_transition == GlobalTransition)
+
+	print("Node script: ", node_script)
+	print("Autoload script: ", autoload_script)
+
+	if node_script != null:
+		print("Node script path: ",
+			node_script.resource_path)
+		print("Node script methods: ",
+			node_script.get_script_method_list())
+	
 	print("3. Has method: ", global_transition.has_method("change_scene_global"))
 
-	global_transition.change_scene_global(scene_to_load_after_splash)
+func scene_load_transfer():
+	debug_scene_load()
+
+	#global_transition.change_scene_global(scene_to_load_after_splash)
 	
 	
 	
