@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cpv1sqbxj6523"]
 
-[ext_resource type="Script" uid="uid://kralypew06r4" path="res://globals/global_transition.gd" id="1_6rv6t"]
+[ext_resource type="Script" uid="uid://kralypew06r4" path="res://globals/global_scenes_transition.gd" id="1_3280s"]
 
 [sub_resource type="Animation" id="Animation_m77do"]
 resource_name = "Fade In"
@@ -54,7 +54,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("1_6rv6t")
+script = ExtResource("1_3280s")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1449365689]
 unique_name_in_owner = true
