@@ -45,7 +45,7 @@ _data = {
 &"RESET": SubResource("Animation_ats5w")
 }
 
-[node name="GlobalTransition" type="Control" unique_id=1754620453]
+[node name="GlobalScenesTransition" type="Control" unique_id=1754620453]
 z_index = 999
 layout_mode = 3
 anchors_preset = 15
