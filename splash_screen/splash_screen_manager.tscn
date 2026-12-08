@@ -63,6 +63,7 @@ layout_mode = 2
 texture = SubResource("AtlasTexture_gx3r7")
 
 [node name="SceneTransitionComponent" parent="." unique_id=1754620453 node_paths=PackedStringArray("trigger_node") instance=ExtResource("6_yj7xt")]
+visible = false
 layout_mode = 1
 trigger_node = NodePath("..")
 scene_to_change_to = ExtResource("2_doibv")

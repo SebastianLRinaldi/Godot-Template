@@ -52,6 +52,7 @@ layout_mode = 2
 text = "Btn"
 
 [node name="SceneTransitionComponent" parent="." unique_id=1754620453 node_paths=PackedStringArray("trigger_node") instance=ExtResource("2_3shxk")]
+visible = false
 layout_mode = 1
 trigger_node = NodePath("../VBoxContainer/Button")
 scene_to_change_to = ExtResource("3_3shxk")
