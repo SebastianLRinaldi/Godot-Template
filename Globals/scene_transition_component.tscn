@@ -70,3 +70,10 @@ color = Color(0, 0, 0, 1)
 [node name="TransitionPlayer" type="AnimationPlayer" parent="." unique_id=1508046753]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_sxcwk")
+
+[node name="DebugLabel" type="Label" parent="." unique_id=737132470]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "temp"

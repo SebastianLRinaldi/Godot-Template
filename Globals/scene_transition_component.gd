@@ -5,6 +5,7 @@ extends Control
 @export var scene_to_change_to: PackedScene
 @onready var transition_player: AnimationPlayer = %TransitionPlayer
 @onready var transition_view: ColorRect = %TransitionView
+@onready var debug_label: Label = %DebugLabel
 
 var tween: Tween 
 """
@@ -17,14 +18,17 @@ Script Only Components can be added with ctrl+A
 
 
 func _ready():
+	debug_label.text = "READY"
 	tween = create_tween()
 	_check_and_connect_parent()
 	#transition_view.visible = true
 	print("PRE_Start")
 	tween.tween_interval(5)
 	print("Start")
+	debug_label.text = "PLAY"
 	transition_player.play("Fade In")
 	await transition_player.animation_finished
+	debug_label.text = "DONE"
 	#transition_view.visible = false
 
 func _check_and_connect_parent():
@@ -37,12 +41,14 @@ func _check_and_connect_parent():
 		push_warning("Parent is missing the 'change_scene' signal and not a btn.")
 
 func _change_scene():
+	debug_label.text = "CHANGED"
 	print("Scene Changed")
 	#transition_view.visible = true
 
 	transition_player.play("Fade Out")
 	await transition_player.animation_finished
 	print("Finished")
+	debug_label.text = "DONE - 2"
 
 	get_tree().change_scene_to_packed(scene_to_change_to)
 
