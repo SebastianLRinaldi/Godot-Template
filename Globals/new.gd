@@ -1,13 +1,13 @@
-
+class_name SceneTransitionComponent
 extends Control
 
 @export var trigger_node: Node
 @export var scene_to_change_to: PackedScene
-#@onready var transition_player: AnimationPlayer = %TransitionPlayer
-#@onready var transition_view: ColorRect = %TransitionView
-#@onready var debug_label: Label = %DebugLabel
-#
-#var tween: Tween 
+@onready var transition_player: AnimationPlayer = %TransitionPlayer
+@onready var transition_view: ColorRect = %TransitionView
+@onready var debug_label: Label = %DebugLabel
+
+var tween: Tween 
 """
 Scene (w/ children) Component needs to be dragged from the FileSystem
 	- if its a scene without children will just be the root and script 
@@ -15,55 +15,24 @@ Scene (w/ children) Component needs to be dragged from the FileSystem
 Script Only Components can be added with ctrl+A
 """
 
-func _enter_tree() -> void:
-	print("ENTER TREE: ", name)
 
 
-func _ready() -> void:
-	print("COMPONENT READY")
-	print("Trigger node: ", trigger_node)
-	print("Scene: ", scene_to_change_to)
-
-	if trigger_node == null:
-		print("ERROR: Trigger node is null")
-		return
-
-	print("Trigger class: ", trigger_node.get_class())
-	print("Has pressed signal: ", trigger_node.has_signal("pressed"))
-	
-	
-	print("READY: ", name)
-	print("PARENT: ", get_parent())
-	print("PARENT TYPE: ", get_parent().get_class())
-
-	if get_parent().has_signal("pressed"):
-		print("FOUND PRESSED SIGNAL")
-
-		get_parent().pressed.connect(_on_parent_pressed)
-		print("CONNECTED TO PARENT")
+func _ready():
+	debug_label.text = "READY"
+	tween = create_tween()
 	_check_and_connect_parent()
-
-
-func _on_parent_pressed() -> void:
-	print("PARENT BUTTON PRESSED")
-
-
-#func _ready():
-	#debug_label.text = "READY"
-	#tween = create_tween()
-	#_check_and_connect_parent()
-	##transition_view.visible = true
-	#print("PRE_Start")
-	#tween.tween_interval(5)
-	#print("Start")
-	#debug_label.text = "PLAY"
-	#transition_player.play("Fade In")
-	#await transition_player.animation_finished
-	#debug_label.text = "DONE"
+	#transition_view.visible = true
+	print("PRE_Start")
+	tween.tween_interval(5)
+	print("Start")
+	debug_label.text = "PLAY"
+	transition_player.play("Fade In")
+	await transition_player.animation_finished
+	debug_label.text = "DONE"
 	#transition_view.visible = false
 
 func _check_and_connect_parent():
-	print("connected: ", trigger_node)
+
 	if trigger_node.has_signal("change_scene"):
 		trigger_node.change_scene.connect(_change_scene)
 	elif trigger_node is Button:
@@ -72,15 +41,14 @@ func _check_and_connect_parent():
 		push_warning("Parent is missing the 'change_scene' signal and not a btn.")
 
 func _change_scene():
-	print("Changing scene")
-	#debug_label.text = "CHANGED"
-	#print("Scene Changed")
-	##transition_view.visible = true
-#
-	#transition_player.play("Fade Out")
-	#await transition_player.animation_finished
-	#print("Finished")
-	#debug_label.text = "DONE - 2"
+	debug_label.text = "CHANGED"
+	print("Scene Changed")
+	#transition_view.visible = true
+
+	transition_player.play("Fade Out")
+	await transition_player.animation_finished
+	print("Finished")
+	debug_label.text = "DONE - 2"
 
 	get_tree().change_scene_to_packed(scene_to_change_to)
 

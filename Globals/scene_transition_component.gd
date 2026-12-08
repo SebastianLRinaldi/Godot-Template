@@ -41,6 +41,7 @@ func _check_and_connect_parent():
 		push_warning("Parent is missing the 'change_scene' signal and not a btn.")
 
 func _change_scene():
+	print("emited function called")
 	debug_label.text = "CHANGED"
 	print("Scene Changed")
 	#transition_view.visible = true

@@ -42,7 +42,7 @@ func fade() -> void:
 
 
 func scene_load_transfer():
-	print("emit")
+	print("pre-emit")
 	change_scene.emit()
 	
 	#debug_scene_load()
@@ -66,11 +66,11 @@ func scene_load_transfer():
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	print("pressed: ", event)
 	#if event.is_pressed():
 		#get_tree().change_scene_to_packed(scene_to_load_after_splash)
 		
 	# WARNING if root node hase "mouse_filter"=Stop then mouse events will be consumed but not trigger
 	# key presses will be the only thing that triggers the skip
 	if event.is_pressed(): 
+		print("pressed: ", event)
 		scene_load_transfer()
