@@ -32,7 +32,7 @@ func _ready():
 	#transition_view.visible = false
 
 func _check_and_connect_parent():
-
+	print("connected: ", trigger_node)
 	if trigger_node.has_signal("change_scene"):
 		trigger_node.change_scene.connect(_change_scene)
 	elif trigger_node is Button:
@@ -41,7 +41,7 @@ func _check_and_connect_parent():
 		push_warning("Parent is missing the 'change_scene' signal and not a btn.")
 
 func _change_scene():
-	print("Change scene")
+	print("Changing scene")
 	#debug_label.text = "CHANGED"
 	#print("Scene Changed")
 	##transition_view.visible = true
