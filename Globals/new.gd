@@ -15,12 +15,43 @@ Scene (w/ children) Component needs to be dragged from the FileSystem
 Script Only Components can be added with ctrl+A
 """
 
+func _enter_tree() -> void:
+	print("ENTER TREE: ", name)
 
 
-func _ready():
+func _ready() -> void:
+	print("COMPONENT READY")
+	print("Trigger node: ", trigger_node)
+	print("Scene: ", scene_to_change_to)
+
+	if trigger_node == null:
+		print("ERROR: Trigger node is null")
+		return
+
+	print("Trigger class: ", trigger_node.get_class())
+	print("Has pressed signal: ", trigger_node.has_signal("pressed"))
+	
+	
+	print("READY: ", name)
+	print("PARENT: ", get_parent())
+	print("PARENT TYPE: ", get_parent().get_class())
+
+	if get_parent().has_signal("pressed"):
+		print("FOUND PRESSED SIGNAL")
+
+		get_parent().pressed.connect(_on_parent_pressed)
+		print("CONNECTED TO PARENT")
+	_check_and_connect_parent()
+
+
+func _on_parent_pressed() -> void:
+	print("PARENT BUTTON PRESSED")
+
+
+#func _ready():
 	#debug_label.text = "READY"
 	#tween = create_tween()
-	_check_and_connect_parent()
+	#_check_and_connect_parent()
 	##transition_view.visible = true
 	#print("PRE_Start")
 	#tween.tween_interval(5)
