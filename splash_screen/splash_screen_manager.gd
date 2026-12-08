@@ -13,8 +13,25 @@ var splash_screens: Array
 var current_splash_screen
 
 func _ready() -> void:
+	_debug()
 	get_screens()
 	fade()
+
+func _debug():
+	var script_resource = load(
+        "res://globals/global_transition.gd"
+	)
+
+	print("SCRIPT RESOURCE: ", script_resource)
+
+	if script_resource != null:
+		print("SCRIPT PATH: ",
+			script_resource.resource_path)
+
+		print("SCRIPT METHODS: ",
+			script_resource.get_script_method_list())
+
+
 
 func get_screens() -> void:
 	splash_screens = splash_screen_container.get_children()
