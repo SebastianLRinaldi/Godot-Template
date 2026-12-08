@@ -1,4 +1,4 @@
-class_name SceneTransitionComponent
+
 extends Control
 
 @export var trigger_node: Node
