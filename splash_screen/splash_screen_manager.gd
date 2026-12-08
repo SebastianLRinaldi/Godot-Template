@@ -38,9 +38,10 @@ func fade() -> void:
 
 func scene_load_transfer():
 	print("1. scene_load_transfer reached")
-
+	
 	var global_transition = get_node_or_null("/root/GlobalTransition")
-
+	print("PATH-GNON: ", global_transition.get_script().resource_path)
+	print("PATH-AL: ", GlobalTransition.get_script().resource_path)
 	print("2. GlobalTransition node: ", global_transition)
 
 	if global_transition == null:
