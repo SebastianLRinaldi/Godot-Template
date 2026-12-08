@@ -19,7 +19,7 @@ func _ready() -> void:
 
 func _debug():
 	var script_resource = load(
-        "res://globals/global_scenees_transition.gd"
+        "res://globals/global_scenes_transition.gd"
 	)
 
 	print("SCRIPT RESOURCE: ", script_resource)
