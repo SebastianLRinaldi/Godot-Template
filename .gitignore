@@ -11,7 +11,7 @@ export.cfg
 export_credentials.cfg
 *.tmp
 *.import*
-*.gd.uid
+#*.gd.uid
 *.ogv.uid
 *.editorconfig
 
