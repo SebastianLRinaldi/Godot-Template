@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bqpjwj6va1jf0"]
+
+[ext_resource type="Script" uid="uid://dyhg02b0slx05" path="res://template_src/template_3d/player_3d.gd" id="1_giyl8"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5gof5"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5gof5"]
+
+[sub_resource type="Skin" id="Skin_giyl8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hvjq6"]
+albedo_color = Color(0, 0.60159487, 0.60349125, 1)
+
+[node name="Player3d" type="CharacterBody3D" unique_id=1879000144]
+script = ExtResource("1_giyl8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1488442991]
+shape = SubResource("CapsuleShape3D_5gof5")
+debug_color = Color(0.8522587, 0.00082958164, 0.89325523, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=207402403]
+mesh = SubResource("CapsuleMesh_5gof5")
+skin = SubResource("Skin_giyl8")
+surface_material_override/0 = SubResource("StandardMaterial3D_hvjq6")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=953073184]
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1395296219]

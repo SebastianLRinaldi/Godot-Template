@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://yogr3ra67s8d"]
 
-[ext_resource type="Texture2D" uid="uid://c6khwv5p8rkhu" path="res://splash_screen/green_logo.png" id="1_g0iq0"]
+[ext_resource type="Texture2D" uid="uid://c6khwv5p8rkhu" path="res://assets/art/green_logo.png" id="1_6h3fy"]
+[ext_resource type="PackedScene" uid="uid://cpv1sqbxj6523" path="res://template_src/components/scene_transition_component.tscn" id="2_xj0me"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gx3r7"]
-atlas = ExtResource("1_g0iq0")
+atlas = ExtResource("1_6h3fy")
 region = Rect2(248, 424, 696, 384)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_gx3r7"]
@@ -20,3 +21,5 @@ shape = SubResource("SphereShape3D_gx3r7")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1923297611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="SceneTransitionComponent" parent="." unique_id=1754620453 instance=ExtResource("2_xj0me")]

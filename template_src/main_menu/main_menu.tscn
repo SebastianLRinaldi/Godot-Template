@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://8rwimwpoe0fu"]
 
-[ext_resource type="Script" uid="uid://ct6g26sw1ppof" path="res://main_menu/main_menu.gd" id="1_oa53l"]
-[ext_resource type="PackedScene" uid="uid://cpv1sqbxj6523" path="res://globals/scene_transition_component.tscn" id="2_3shxk"]
-[ext_resource type="PackedScene" uid="uid://yogr3ra67s8d" path="res://root/root_scene.tscn" id="3_3shxk"]
+[ext_resource type="Script" uid="uid://ct6g26sw1ppof" path="res://template_src/main_menu/main_menu.gd" id="1_tjjdc"]
+[ext_resource type="PackedScene" uid="uid://cpv1sqbxj6523" path="res://template_src/components/scene_transition_component.tscn" id="2_3fu02"]
+[ext_resource type="PackedScene" uid="uid://yogr3ra67s8d" path="res://template_src/root/root_scene.tscn" id="3_7aaoj"]
 
 [node name="MainMenu" type="Control" unique_id=1568190639]
 layout_mode = 3
@@ -11,7 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_oa53l")
+script = ExtResource("1_tjjdc")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=524610691]
 layout_mode = 1
@@ -51,7 +51,7 @@ text = "SOME BTN2"
 layout_mode = 2
 text = "Btn"
 
-[node name="SceneTransitionComponent" parent="." unique_id=1754620453 node_paths=PackedStringArray("trigger_node") instance=ExtResource("2_3shxk")]
+[node name="SceneTransitionComponent" parent="." unique_id=1754620453 node_paths=PackedStringArray("trigger_node") instance=ExtResource("2_3fu02")]
 layout_mode = 1
 trigger_node = NodePath("../VBoxContainer/Button")
-scene_to_change_to = ExtResource("3_3shxk")
+scene_to_change_to = ExtResource("3_7aaoj")

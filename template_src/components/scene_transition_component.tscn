@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cpv1sqbxj6523"]
 
-[ext_resource type="Script" uid="uid://kralypew06r4" path="res://globals/scene_transition_component.gd" id="1_oc5q2"]
+[ext_resource type="Script" uid="uid://kralypew06r4" path="res://template_src/components/scene_transition_component.gd" id="1_oc5q2"]
 
 [sub_resource type="Animation" id="Animation_m77do"]
 resource_name = "Fade In"
