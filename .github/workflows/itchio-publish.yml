@@ -26,7 +26,7 @@ jobs:
       - name: Publish to Itch
         uses: Ayowel/butler-to-itch@v1.3.1
         with:
-          butler_key: ${{secrets.ITCHIO_TOKEN}}
+          butler_key: ${{secrets.ITCHIO_TOKEN}} # For every game repo copy itch.io secrete into github repo token
           itch_user: EpicDevGames
           itch_game: my-game # Change this per game (based on project url not the title in itch.io) (ONLY lower case, no spaces "-" chars instead)
           version: ${{ github.ref_name }}
